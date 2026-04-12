@@ -38,10 +38,13 @@ void Dispositivo::setValue(int valueu) {
     value = valueu;
 }
 
-void setBrand(string brand);
-        void setName(string name);
-        void setValue(int value);
 
+
+void Dispositivo::show(int indent){
+    for(int i = 0; i < indent; i++) cout << "  ";
+    string curr_active = active ? "ON" : "OFF";
+    cout << " -> " << name << " (" << brand << ") " << "|" << curr_active << "| " << "Value: " << value << endl;
+}
 void Alarma::activate() {
     if (active) {
         cout << "La alarma (" << name << ") ya esta activa hace " << value << endl;

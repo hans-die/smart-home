@@ -17,7 +17,9 @@ class IComponent {
         virtual void activate() = 0;
         virtual void deactivate() = 0; //! Seria necesario si quiero apagar dispositivo
         virtual string getName() = 0; // Supongo que todo NOMBRE es un STRING
+        virtual void show(int indent) = 0;
         virtual ~IComponent() {}
+
 };
 
 class Dispositivo : public IComponent {
@@ -39,6 +41,8 @@ class Dispositivo : public IComponent {
         void setBrand(string brandu);
         void setName(string nameu);
         void setValue(int valueu);
+        virtual void show(int indent) override;
+        
 
 };
 
