@@ -32,9 +32,14 @@ class Dispositivo : public IComponent {
         virtual void activate() override {};
         // Asi queda definido para todas clases
         virtual void deactivate() override {};
-        string getName() override {};
         //! Este capaz que haya que hacerle override
         virtual State getState() {}; //! Capaz devolver un Puntero sea mejor?
+        // Metodos generales (no virtuales):
+        string getName() override {};
+        void setBrand(string brandu);
+        void setName(string nameu);
+        void setValue(int valueu);
+
 };
 
 class Alarma : public Dispositivo {

@@ -28,6 +28,20 @@ State Dispositivo::getState() {
     return registro;
 }
 
+void Dispositivo::setName(string nameu) {
+    name = nameu;
+}
+void Dispositivo::setBrand(string brandu) {
+    brand = brandu;
+}
+void Dispositivo::setValue(int valueu) {
+    value = valueu;
+}
+
+void setBrand(string brand);
+        void setName(string name);
+        void setValue(int value);
+
 void Alarma::activate() {
     if (active) {
         cout << "La alarma (" << name << ") ya esta activa hace " << value << endl;
