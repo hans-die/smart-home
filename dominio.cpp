@@ -56,6 +56,10 @@ class Dominio : public IComponent{
             }    
         }
 
+        const vector<shared_ptr<IComponent>>& getBranch() const {
+            return child;
+        }
+        //! Terminan cambios santos
         void activateAll(){
             for (auto& device : children){ // trabajo directo con el original (por eso uso &)
                 device->activate();
