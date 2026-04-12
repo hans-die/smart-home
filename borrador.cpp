@@ -65,6 +65,7 @@ class Dispositivo : public IComponent {
 
 class Alarma : public Dispositivo {
     public:
+        Alarma(string nameu, string brandu, int valueu) : Dispositivo(nameu, brandu, valueu) {};
         void activate() override {
             if (active) {
                 cout << "La alarma (" << name << ") ya esta activa hace " << value << endl;
@@ -79,6 +80,7 @@ class Alarma : public Dispositivo {
 
 class Termostato : public Dispositivo {
     public:
+        Termostato(string nameu, string brandu, int valueu) : Dispositivo(nameu, brandu, valueu) {};
         // Traemos las versiones de activate del padre para que no se oculten
         //! Sugerencia Gemini para poder hacer OVERLOAD a activte de termostato
         using Dispositivo::activate;
@@ -122,40 +124,15 @@ class Lampara : public Dispositivo {
         }
 };
 
-// Diferencia que tiene un array de colores disponibles y un parametro extra que dice en que color esta
-class MultiColorLamp : public Lampara {
-    private:
-        set<string> colors; //! CAPAZ QUE SET NO ES LA MEJOR OPCION
-        string curr_color;
-    public:
-        //! El usuario debe ser el encargado de pasar los colores, o los eligo yo directamente?
-        MultiColorLamp(string nameu, string brandu, int valueu, 
-            const set<string>& colorsu = {"White", "Yellow", "Orange"}, string curr_coloru = "White") 
-        : Lampara(nameu, brandu, valueu), colors(colorsu), curr_color(curr_coloru) {};
-        void change_color(string new_color) {
-            if (colors.count(new_color)) {
-                curr_color = new_color;
-                cout << "El color pasa a ser: " << curr_color << endl;
-            } else {
-                cout << "Color no disponible" << endl;
-            }
-        }
-        void activate() override {
-            Lampara::activate();
-            cout << "Color actual: " << curr_color << endl;
-        }
-};
+
 
 // Diferencia que tiene un array de colores disponibles y un parametro extra que dice en que color esta
 class MultiColorLamp : public Lampara {
     private:
-        set<string> colors; //! CAPAZ QUE SET NO ES LA MEJOR OPCION
-        string curr_color;
+        set<string> colors = {"White", "Yellow", "Orange"}; //! Agregar Colores
+        string curr_color = "White";
     public:
-        //! El usuario debe ser el encargado de pasar los colores, o los eligo yo directamente?
-        MultiColorLamp(string nameu, string brandu, int valueu, 
-            const set<string>& colorsu = {"White", "Yellow", "Orange"}, string curr_coloru = "White") 
-        : Lampara(nameu, brandu, valueu), colors(colorsu), curr_color(curr_coloru) {};
+        MultiColorLamp(string nameu, string brandu, int valueu) : Lampara(nameu, brandu, valueu) {};
         void change_color(string new_color) {
             if (colors.count(new_color)) {
                 curr_color = new_color;
@@ -175,3 +152,5 @@ class MultiColorLamp : public Lampara {
 
 //! Hasta la linea 117 seria las consignas 1-3, faltaria agregar la validacion que
 //! de que no haya dispositivos con el mismo nombre en el dominio
+
+
