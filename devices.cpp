@@ -38,9 +38,6 @@ void Dispositivo::setValue(int valueu) {
     value = valueu;
 }
 
-void setBrand(string brand);
-        void setName(string name);
-        void setValue(int value);
 
 void Alarma::activate() {
     if (active) {
