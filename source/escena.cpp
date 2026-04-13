@@ -1,5 +1,9 @@
 #include "escena.h"
 
+string Escena::getName() {
+    return name;
+}
+
 void Escena::agregar_Instruccion(string domain, State device) {
             if (scene.count(domain)) {
                 for (auto &curr : scene[domain]) {

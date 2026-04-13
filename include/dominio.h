@@ -1,0 +1,29 @@
+#include <iostream>
+#include <string>
+#include "devices.h"
+#include <algorithm>
+using namespace std;
+
+class Dominio : public IComponent{
+    private:
+        string name;
+        vector<shared_ptr<IComponent>> children;
+
+    public:
+        Dominio(string nameu) : name(nameu) {};
+        void activate() override;
+        void deactivate() override;
+        string getName() override;
+        void show(int indent) override;
+
+        void add(shared_ptr<IComponent> comp);
+        void remove(shared_ptr<IComponent> comp);
+        void editState(string deviceName, int newValue, string newBrand, string newName, bool active);
+        void activateAll();
+        void deactivateAll();
+        void activateSelected(vector<string> names);
+        void deactivateSelected(vector<string> names);
+        const vector<shared_ptr<IComponent>>& getBranch() const;
+        ~Dominio() {};
+};
+
