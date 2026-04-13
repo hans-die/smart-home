@@ -1,4 +1,4 @@
-#include "include/ControlHub.h"
+#include "../include/ControlHub.h"
 #include <algorithm> // Necesario para algunas operaciones de búsqueda
 
 void CentralHub::setRoot(std::shared_ptr<Dominio> Rootu) {

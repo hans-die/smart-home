@@ -1,4 +1,4 @@
-#include "devices.h"
+#include "../include/devices.h"
 void Dispositivo::activate() {
             if (active) {
                 cout << "El dispositivo " << name << " ya esta activo." << endl;

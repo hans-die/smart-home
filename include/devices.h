@@ -1,11 +1,13 @@
+#pragma once
 #include <iostream>
 #include <string>
 #include <vector>
 #include <set>
+#include <memory>
 using namespace std;
 
 // Struct para devolver el Estado de un Dispositvo
-using State = struct {
+struct State {
     string name;
     string brand;
     bool active;
@@ -29,15 +31,15 @@ class Dispositivo : public IComponent {
         bool active;
         int value;
     public: 
-        Dispositivo(string nameu, string brandu, int valueu) : name(nameu), brand(brandu), value(valueu), active(false) {};
+        Dispositivo(string nameu, string brandu, int valueu) : name(nameu), brand(brandu), active(false), value(valueu) {};
         //! Defino activate & deactivate para dispositivo generico (luego clases lo especifican)
-        virtual void activate() override {};
+        virtual void activate() override;
         // Asi queda definido para todas clases
-        virtual void deactivate() override {};
+        virtual void deactivate() override;
         //! Este capaz que haya que hacerle override
-        virtual State getState() {}; //! Capaz devolver un Puntero sea mejor?
+        virtual State getState(); //! Capaz devolver un Puntero sea mejor?
         // Metodos generales (no virtuales):
-        string getName() override {};
+        string getName() override;
         void setBrand(string brandu);
         void setName(string nameu);
         void setValue(int valueu);
@@ -49,7 +51,7 @@ class Dispositivo : public IComponent {
 class Alarma : public Dispositivo {
     public:
         Alarma(string nameu, string brandu, int valueu) : Dispositivo(nameu, brandu, valueu) {};
-        void activate() override {};
+        void activate() override;
 };
 
 class Termostato : public Dispositivo {
@@ -57,19 +59,18 @@ class Termostato : public Dispositivo {
         Termostato(string nameu, string brandu, int valueu) : Dispositivo(nameu, brandu, valueu) {};
         // Traemos las versiones de activate del padre para que no se oculten
         //! Sugerencia Gemini para poder hacer OVERLOAD a activte de termostato
-        using Dispositivo::activate;
-        void activate() override {};
+        void activate() override;
         //! FUNCIONA ESTE OVERLOAD PARA ACTIVATE SOLO EN LA CLASE TERMOSTATO?
         //! Con polimorfismo se complica xq si o si hay que hacer un dynamc_cast
         //! LO mantenemos y vemos si vale la pena tenerlo
-        void activate(int nueva_temperatura) {};
+        void activate(int nueva_temperatura);
 };
 
 
 class Lampara : public Dispositivo {
     public:
         Lampara(string nameu, string brandu, int valueu) : Dispositivo(nameu, brandu, valueu) {};
-        void activate() override {};
+        void activate() override;
 };
 
 // Diferencia que tiene un array de colores disponibles y un parametro extra que dice en que color esta
@@ -79,8 +80,8 @@ class MultiColorLamp : public Lampara {
         string curr_color = "White";
     public:
         MultiColorLamp(string nameu, string brandu, int valueu) : Lampara(nameu, brandu, valueu) {};
-        void change_color(string new_color) {};
-        void activate() override {};
+        void change_color(string new_color);
+        void activate() override;
 };
 
 //! FALTA UN MODELO DE LAMPARA EXTRA, UNO DE ALARMA Y OTRO DE TERMOSTASTO

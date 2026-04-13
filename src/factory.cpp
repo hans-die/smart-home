@@ -1,5 +1,4 @@
-#include "factory.h"
-
+#include "../include/factory.h"
 Dispositivo* LampFactory::createDevice(const DeviceData& info) {
             if (info.type == 1.1) {
                 return new MultiColorLamp(info.name, info.brand, info.value);
@@ -16,10 +15,7 @@ Dispositivo* AlarmFactory::createDevice(const DeviceData& info) {
                 return new Alarma(info.name, info.brand, info.value);
             }
 
-int main() {
-    
-    return 0;
-}
+
 /*
 El main y la eleccion de tipos funciona de la siguiente forma:
 Catalalogo

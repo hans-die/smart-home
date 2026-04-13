@@ -1,7 +1,9 @@
+#pragma once
 #include <iostream>
 #include <string>
 #include "devices.h"
 #include <algorithm>
+#include <memory>
 using namespace std;
 
 class Dominio : public IComponent{

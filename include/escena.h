@@ -1,6 +1,8 @@
+#pragma once
 #include "devices.h"
-#include "dominio.cpp"
+#include "dominio.h"
 #include <map>
+#include <memory>
 
 class Escena {
     private:
@@ -8,8 +10,8 @@ class Escena {
         map<string, vector<State>> scene;
     public:
         Escena(string nameu) : name(nameu) {};
-        string getName() {};
-        void agregar_Instruccion(string domain, State device) {};
-        void ejecutar(shared_ptr<IComponent> componente) {};
+        string getName();
+        void agregar_Instruccion(string domain, State device);
+        void ejecutar(shared_ptr<IComponent> componente);
 
 };

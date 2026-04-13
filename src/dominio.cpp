@@ -1,4 +1,4 @@
-#include "dominio.h"
+#include "../include/dominio.h"
 
 
 void Dominio::activate(){

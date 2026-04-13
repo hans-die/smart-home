@@ -1,6 +1,7 @@
-#include "devices.cpp"
+#pragma once
+#include "devices.h"
 
-using DeviceData = struct {
+struct DeviceData {
     double type;
     string name;
     string brand;
@@ -23,19 +24,17 @@ class DeviceFactory {
 class LampFactory : public DeviceFactory {
     public:
         LampFactory() : DeviceFactory(1) {};
-        Dispositivo* createDevice(const DeviceData& info);
+        Dispositivo* createDevice(const DeviceData& info) override;
 };
 
 class ThermoFactory : public DeviceFactory {
     public:
         ThermoFactory() : DeviceFactory(2) {};
-        Dispositivo* createDevice(const DeviceData& info) override {
-                return new Termostato(info.name, info.brand, info.value);
-        }
+        Dispositivo* createDevice(const DeviceData& info) override;
 };
 
 class AlarmFactory : public DeviceFactory {
     public:
         AlarmFactory() : DeviceFactory(3) {};
-        Dispositivo* createDevice(const DeviceData& info) override {};
+        Dispositivo* createDevice(const DeviceData& info) override;
 };

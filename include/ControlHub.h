@@ -1,8 +1,10 @@
-#include "include/escena.h"
-#include "include/devices.h"
-#include "include/dominio.h"
+#pragma once
+#include "escena.h"
+#include "devices.h"
+#include "dominio.h"
 #include <iostream>
 #include <vector>
+#include <memory>
 using namespace std;
 
 class CentralHub {
@@ -10,10 +12,10 @@ class CentralHub {
         vector<shared_ptr<Escena>> scenes;
         shared_ptr<Dominio> Root;
     public:
-        void setRoot(shared_ptr<Dominio> Rootu) {};
-        void agregar_escena(shared_ptr<Escena> scene) {};
-        void ejecutar_escena(string name) {};
-        void printState(){}; };
+        void setRoot(shared_ptr<Dominio> Rootu);
+        void agregar_escena(shared_ptr<Escena> scene);
+        void ejecutar_escena(string name);
+        void printState();
         /*
         void registrar(shared_ptr<IComponent> object) {
             Dominio * domain = dynamic_cast<Dominio*>(object);
@@ -27,5 +29,5 @@ class CentralHub {
             }
         }
         */
-
+};
 

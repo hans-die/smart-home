@@ -1,4 +1,4 @@
-#include "escena.h"
+#include "../include/escena.h"
 
 string Escena::getName() {
     return name;
