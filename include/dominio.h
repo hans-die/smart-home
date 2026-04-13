@@ -12,7 +12,7 @@ class Dominio : public IComponent{
         vector<shared_ptr<IComponent>> children;
 
     public:
-        Dominio(string nameu) : name(nameu) {};
+        Dominio(const string& nameu) : name(nameu) {};
         void activate() override;
         void deactivate() override;
         string getName() override;
@@ -20,11 +20,11 @@ class Dominio : public IComponent{
 
         void add(shared_ptr<IComponent> comp);
         void remove(shared_ptr<IComponent> comp);
-        void editState(string deviceName, int newValue, string newBrand, string newName, bool active);
+        void editState(const string& deviceName, int newValue, const string& newBrand, const string& newName, bool active);
         void activateAll();
         void deactivateAll();
-        void activateSelected(vector<string> names);
-        void deactivateSelected(vector<string> names);
+        void activateSelected(const vector<string>& names);
+        void deactivateSelected(const vector<string>& names);
         const vector<shared_ptr<IComponent>>& getBranch() const;
         ~Dominio() {};
 };

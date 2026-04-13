@@ -31,7 +31,7 @@ class Dispositivo : public IComponent {
         bool active;
         int value;
     public: 
-        Dispositivo(string nameu, string brandu, int valueu) : name(nameu), brand(brandu), active(false), value(valueu) {};
+        Dispositivo(const string& nameu, const string& brandu, int valueu) : name(nameu), brand(brandu), active(false), value(valueu) {};
         //! Defino activate & deactivate para dispositivo generico (luego clases lo especifican)
         virtual void activate() override;
         // Asi queda definido para todas clases
@@ -40,8 +40,8 @@ class Dispositivo : public IComponent {
         virtual State getState(); //! Capaz devolver un Puntero sea mejor?
         // Metodos generales (no virtuales):
         string getName() override;
-        void setBrand(string brandu);
-        void setName(string nameu);
+        void setBrand(const string& brandu);
+        void setName(const string& nameu);
         void setValue(int valueu);
         virtual void show(int indent) override;
         
@@ -50,26 +50,25 @@ class Dispositivo : public IComponent {
 
 class Alarma : public Dispositivo {
     public:
-        Alarma(string nameu, string brandu, int valueu) : Dispositivo(nameu, brandu, valueu) {};
+        Alarma(const string& nameu, const string& brandu, int valueu) : Dispositivo(nameu, brandu, valueu) {};
         void activate() override;
 };
 
 class Termostato : public Dispositivo {
     public:
-        Termostato(string nameu, string brandu, int valueu) : Dispositivo(nameu, brandu, valueu) {};
+        Termostato(const string& nameu, const string& brandu, int valueu) : Dispositivo(nameu, brandu, valueu) {};
         // Traemos las versiones de activate del padre para que no se oculten
         //! Sugerencia Gemini para poder hacer OVERLOAD a activte de termostato
         void activate() override;
         //! FUNCIONA ESTE OVERLOAD PARA ACTIVATE SOLO EN LA CLASE TERMOSTATO?
         //! Con polimorfismo se complica xq si o si hay que hacer un dynamc_cast
         //! LO mantenemos y vemos si vale la pena tenerlo
-        void activate(int nueva_temperatura);
 };
 
 
 class Lampara : public Dispositivo {
     public:
-        Lampara(string nameu, string brandu, int valueu) : Dispositivo(nameu, brandu, valueu) {};
+        Lampara(const string& nameu, const string& brandu, int valueu) : Dispositivo(nameu, brandu, valueu) {};
         void activate() override;
 };
 
@@ -79,8 +78,8 @@ class MultiColorLamp : public Lampara {
         set<string> colors = {"White", "Yellow", "Orange"}; //! Agregar Colores
         string curr_color = "White";
     public:
-        MultiColorLamp(string nameu, string brandu, int valueu) : Lampara(nameu, brandu, valueu) {};
-        void change_color(string new_color);
+        MultiColorLamp(const string& nameu, const string& brandu, int valueu) : Lampara(nameu, brandu, valueu) {};
+        void change_color(const string& new_color);
         void activate() override;
 };
 

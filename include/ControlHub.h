@@ -14,7 +14,7 @@ class CentralHub {
     public:
         void setRoot(shared_ptr<Dominio> Rootu);
         void agregar_escena(shared_ptr<Escena> scene);
-        void ejecutar_escena(string name);
+        void ejecutar_escena(const string& name);
         void printState();
         /*
         void registrar(shared_ptr<IComponent> object) {

@@ -4,7 +4,7 @@ string Escena::getName() {
     return name;
 }
 
-void Escena::agregar_Instruccion(string domain, State device) {
+void Escena::agregar_Instruccion(const string& domain, State device) {
             if (scene.count(domain)) {
                 for (auto &curr : scene[domain]) {
                     if (device.name == curr.name) { // Si ya esta este dispositivo, se reemplaza

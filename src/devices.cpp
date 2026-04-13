@@ -28,10 +28,10 @@ State Dispositivo::getState() {
     return registro;
 }
 
-void Dispositivo::setName(string nameu) {
+void Dispositivo::setName(const string& nameu) {
     name = nameu;
 }
-void Dispositivo::setBrand(string brandu) {
+void Dispositivo::setBrand(const string& brandu) {
     brand = brandu;
 }
 void Dispositivo::setValue(int valueu) {
@@ -67,14 +67,6 @@ void Termostato::activate() {
     cout << "A una temperatura de " << value << "grados Celsius" << endl;
 }
 
-void Termostato::activate(int nueva_temperatura) {
-    if (nueva_temperatura < 10 || nueva_temperatura > 30) {
-        cout << "Error: Temperatura fuera de rango (10-30°C)" << endl;
-        return;
-        }
-    value = nueva_temperatura;
-    Termostato::activate(); // Reutiliza la lógica de activación e impresión //! Sugerencia Gemini
-}
 
 void Lampara::activate() {
     if (active) {
@@ -93,7 +85,7 @@ void MultiColorLamp::activate() {
     cout << "Color actual: " << curr_color << endl;
 }
 
-void MultiColorLamp::change_color(string new_color) {
+void MultiColorLamp::change_color(const string& new_color) {
     if (colors.count(new_color)) {
         curr_color = new_color;
         cout << "El color pasa a ser: " << curr_color << endl;

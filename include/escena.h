@@ -9,9 +9,9 @@ class Escena {
         string name;
         map<string, vector<State>> scene;
     public:
-        Escena(string nameu) : name(nameu) {};
+        Escena(const string& nameu) : name(nameu) {};
         string getName();
-        void agregar_Instruccion(string domain, State device);
+        void agregar_Instruccion(const string& domain, State device);
         void ejecutar(shared_ptr<IComponent> componente);
 
 };

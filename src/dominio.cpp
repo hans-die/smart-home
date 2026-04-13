@@ -22,20 +22,30 @@ void Dominio::show(int indent){
 
 }
 
-void Dominio::add(shared_ptr<IComponent> comp){
-    auto result = find(children.begin(), children.end(),comp);
-    if (result != children.end()) cout << "Its not possible to add two devices with the same name in a domain"<< endl;
-    else{
-        children.push_back(comp);
+void Dominio::add(shared_ptr<IComponent> comp) {
+    for (const auto& child : children) {
+        if (child->getName() == comp->getName()) {
+            cout << "Error: ya existe un componente con el nombre '" 
+                 << comp->getName() << "' en el dominio " << name << endl;
+            return;
+        }
+    }
+    children.push_back(comp);
+}
+
+
+//! Se eliminan los dispositivos si elimino Cocina?
+void Dominio::remove(shared_ptr<IComponent> comp) {
+    auto result = find(children.begin(), children.end(), comp);
+    if (result != children.end()) {
+        children.erase(result);
+    } else {
+        cout << "Error: componente '" << comp->getName() 
+             << "' no encontrado en el dominio " << name << endl;
     }
 }
 
-void Dominio::remove(shared_ptr<IComponent> comp){
-    auto result = find(children.begin(), children.end(), comp);
-    children.erase(result);
-}
-
-void Dominio::editState(string deviceName, int newValue, string newBrand, string newName, bool active) {
+void Dominio::editState(const string& deviceName, int newValue, const string& newBrand, const string& newName, bool active) {
     for (auto& component : children) { 
         // 1. Intentamos ver si es un Dispositivo
         auto device = dynamic_cast<Dispositivo*>(component.get());
@@ -75,14 +85,14 @@ void Dominio::deactivateAll(){
         device->deactivate();
     }
 }
-void Dominio::activateSelected(vector<string> names){
-    for (auto device : children){
+void Dominio::activateSelected(const vector<string>& names){
+    for (auto& device : children){
         auto result = find(names.begin(), names.end(), device->getName());
         if (result != names.end()) device->activate();
     }
 }
-void Dominio::deactivateSelected(vector<string> names){
-    for (auto device : children){
+void Dominio::deactivateSelected(const vector<string>& names){
+    for (auto& device : children){
         auto result = find(names.begin(), names.end(), device->getName());
         if (result != names.end()) device->deactivate();
     }
