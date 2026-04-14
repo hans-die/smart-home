@@ -1,12 +1,16 @@
+CXX = g++
+CXXFLAGS = -Wall -Wextra -Wpedantic -std=c++17 -I include/
+
+SRCS = src/main.cpp src/devices.cpp src/dominio.cpp src/factory.cpp src/escena.cpp src/ControlHub.cpp
+TARGET = tp1
+
 .PHONY: run clean
 
 tp1:
-	echo 'Compilando TP1...'
+	$(CXX) $(CXXFLAGS) -o $(TARGET) $(SRCS)
 
-run: 
-	echo 'Ejecuando TP1...'
+run: tp1
+	./$(TARGET)
 
 clean:
-	echo 'Borrando TP1...'
-
-
+	rm -f $(TARGET)
