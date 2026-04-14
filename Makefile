@@ -1,7 +1,7 @@
 CXX = g++
 CXXFLAGS = -Wall -Wextra -Wpedantic -std=c++17 -I include/
 
-SRCS = main.cpp src/devices.cpp src/dominio.cpp src/factory.cpp src/escena.cpp src/ControlHub.cpp
+SRCS = src/main.cpp src/devices.cpp src/dominio.cpp src/factory.cpp src/escena.cpp src/ControlHub.cpp
 TARGET = tp1
 
 .PHONY: run clean
