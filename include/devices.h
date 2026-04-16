@@ -18,28 +18,24 @@ struct State {
 class IComponent {
     public:
         virtual void activate() = 0;
-        virtual void deactivate() = 0; //! Seria necesario si quiero apagar dispositivo
-        virtual string getName() = 0; // Supongo que todo NOMBRE es un STRING
+        virtual void deactivate() = 0; 
+        virtual string getName() = 0; 
         virtual void show(int indent) = 0;
         virtual ~IComponent() {}
 
 };
 
 class Dispositivo : public IComponent {
-    protected: // Ira bien protected para el name
+    protected: 
         string name;
         string brand;
         bool active;
         int value;
     public: 
         Dispositivo(const string& nameu, const string& brandu, int valueu) : name(nameu), brand(brandu), active(false), value(valueu) {};
-        //! Defino activate & deactivate para dispositivo generico (luego clases lo especifican)
         virtual void activate() override;
-        // Asi queda definido para todas clases
         virtual void deactivate() override;
-        //! Este capaz que haya que hacerle override
-        virtual State getState(); //! Capaz devolver un Puntero sea mejor?
-        // Metodos generales (no virtuales):
+        virtual State getState(); 
         string getName() override;
         void setBrand(const string& brandu);
         void setName(const string& nameu);
@@ -58,7 +54,7 @@ class Alarma : public Dispositivo {
 class Termostato : public Dispositivo {
     public:
         Termostato(const string& nameu, const string& brandu, int valueu) : Dispositivo(nameu, brandu, valueu) {
-            if (valueu < 0 || value > 100) { // params arbitratios para temperatura
+            if (valueu < 0 || value > 100) { 
                 cout << "Temperatura invalida (valida 0-100), se fijara en 24" << endl;
                 value = 24;
             } 
@@ -70,7 +66,7 @@ class Termostato : public Dispositivo {
 class TV : public Dispositivo {
     public: 
         TV(const string& nameu, const string& brandu, int valueu) : Dispositivo(nameu, brandu, valueu) {
-            if (valueu <= 0 || value > 1000) { // Asumo que hay hasta mil canales
+            if (valueu <= 0 || value > 1000) { 
                 cout << "Canal invalido, validos de 1-1000" << endl; 
                 value = 1;
             }
@@ -82,7 +78,7 @@ class TV : public Dispositivo {
 class Parlante : public Dispositivo {
     public:
         Parlante(const string& nameu, const string& brandu, int valueu) : Dispositivo(nameu, brandu, valueu) {
-            if (valueu < 0 || value > 100) { // Asumo que hay hasta mil canales
+            if (valueu < 0 || value > 100) { 
                 cout << "Volumen invalido, validos de 0-100" << endl; 
                 value = 0;
             }
@@ -97,7 +93,6 @@ class Lampara : public Dispositivo {
         void activate() override;
 };
 
-// Diferencia que tiene un array de colores disponibles y un parametro extra que dice en que color esta
 class MultiColorLamp : public Lampara {
     public:
         MultiColorLamp(const string& nameu, const string& brandu, int valueu) : Lampara(nameu, brandu, valueu) {};
@@ -110,7 +105,7 @@ class QuadColorLamp : public Lampara {
     public: 
         QuadColorLamp(const string& nameu, const string& brandu, int valueu) : Lampara(nameu, brandu, valueu) {
             if (value > 4 || value < 1) {
-                value = 1; // Se reincia
+                value = 1; // se reincia
                 cout << "Valor invalido (solo se permite de 1-4), se reincia a 1" << endl;
                 cout << "White (1), Blue (2), Red (3), Green (4)." << endl;
             }

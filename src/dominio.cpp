@@ -34,7 +34,6 @@ void Dominio::add(shared_ptr<IComponent> comp) {
 }
 
 
-//! Se eliminan los dispositivos si elimino Cocina?
 void Dominio::remove(shared_ptr<IComponent> comp) {
     auto result = find(children.begin(), children.end(), comp);
     if (result != children.end()) {

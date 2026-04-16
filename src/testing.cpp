@@ -282,9 +282,9 @@ int main() {
     auto luzMesadaMulti = dynamic_cast<MultiColorLamp*>(luzMesada.get());
     if (luzMesadaMulti) {
         luzMesadaMulti->activate();
-        luzMesadaMulti->change_color("Orange");
-        luzMesadaMulti->change_color("Yellow");
-        luzMesadaMulti->change_color("Rojo");  // Color no disponible
+        luzMesadaMulti->setValue(2);
+        luzMesadaMulti->setValue(3);
+        luzMesadaMulti->setValue(4);
     }
 
     // ========================================================================
