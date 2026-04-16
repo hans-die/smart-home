@@ -67,6 +67,51 @@ void Termostato::activate() {
     cout << "A una temperatura de " << value << "grados Celsius" << endl;
 }
 
+void Termostato::setValue(int valueu) {
+    if (valueu < 0 || value > 100) { // params arbitratios para temperatura
+        cout << "Temperatura invalida, valida (0 - 100)" << endl;
+    } else {
+        value = valueu;
+    }
+}
+
+void TV::activate() {
+    if (active) {
+        cout << "La TV " << name << "ya esta encendida" << endl;
+        cout << "Canal: " << value << endl;
+        return;
+    }
+    active = true;
+    cout << "La TV" << name << "fue encendida" << endl;
+    cout << "Canal: " << value << endl;
+}
+
+void TV::setValue(int valueu) {
+    if (valueu <= 0 || valueu > 1000) { 
+        cout << "Canal invalido, validos de 1-1000" << endl;
+    } else {
+        value = valueu;
+    }
+}
+
+void Parlante::activate() {
+    if (active) {
+        cout << "Parlante " << name << "ya encendido" << endl;
+        cout << "A volumen de " << value << endl;
+        return;
+    } 
+    active = true;
+    cout << "Parlante " << name << "encendido" << endl;
+    cout << "A volumen de " << value << endl;    
+}
+
+void Parlante::setValue(int valueu) {
+    if (valueu < 0 || valueu > 100) {
+        cout << "Volumen invalido, valido de 0-100" << endl;
+    } else {
+        value = valueu;
+    }
+}
 
 void Lampara::activate() {
     if (active) {
@@ -81,15 +126,32 @@ void Lampara::activate() {
 
 
 void MultiColorLamp::activate() {
-    Lampara::activate();
-    cout << "Color actual: " << curr_color << endl;
+    if (active) {
+            cout << "La Lampara (" << name << ") ya esta activada." << endl;
+            cout << "Con un color en valor decimal: " << value << endl;
+            return;
+        }   
+    active = true; 
+    cout << "La Lampara (" << name << ") fue activada." << endl;
+    cout << "Color actual en valor decimal: " << value << endl;
 }
 
-void MultiColorLamp::change_color(const string& new_color) {
-    if (colors.count(new_color)) {
-        curr_color = new_color;
-        cout << "El color pasa a ser: " << curr_color << endl;
-        } else {
-            cout << "Color no disponible" << endl;
-        }
+void QuadColorLamp::activate() {
+    if (active) {
+            cout << "La Lampara (" << name << ") ya esta activada." << endl;
+            cout << "Con color: " << colors[value-1] << endl;
+            return;
+        }   
+    active = true; 
+    cout << "La Lampara (" << name << ") fue activada." << endl;
+    cout << "Color actual " << colors[value-1] << endl;
+}
+
+void QuadColorLamp::setValue(int valueu) {
+    if (valueu > 4 || valueu < 1) { 
+        cout << "Valor invalido (solo se permite de 1-4)" << endl;
+        cout << "White (1), Blue (2), Red (3), Green (4)." << endl;
+    } else {
+        value = valueu;
+    }
 }

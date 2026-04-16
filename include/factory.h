@@ -38,3 +38,15 @@ class AlarmFactory : public DeviceFactory {
         AlarmFactory() : DeviceFactory(3) {};
         Dispositivo* createDevice(const DeviceData& info) override;
 };
+
+class TVFactory : public DeviceFactory {
+    public: 
+        TVFactory() : DeviceFactory(4) {};
+        Dispositivo* createDevice(const DeviceData& info) override;
+};
+
+class ParlanteFactory : public DeviceFactory {
+    public:
+        ParlanteFactory() : DeviceFactory(5) {};
+        Dispositivo* createDevice(const DeviceData& info) override;
+};

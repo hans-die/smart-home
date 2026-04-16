@@ -21,19 +21,37 @@ class Menu{
         Menu(string t, string c) : title(t), color(c){}
         
         int userInteraction(){
-            size_t number;
+            size_t number = 0;
             do {
                 showMenu();
-                cin >> number;
+
+                string line;
+                getline(cin, line);
+
+                // Parseo seguro
+                try {
+                    int parsed = stoi(line);
+                    if (parsed < 1 || parsed > (int)options.size()) {
+                        cout << "  Opcion fuera de rango. Presione Enter...";
+                        cin.get();
+                        continue;
+                    }
+                    number = static_cast<size_t>(parsed);
+                } catch (...) {
+                    cout << "  Entrada invalida. Presione Enter...";
+                    cin.get();
+                    continue;
+                }
+
                 options[number - 1]->action();
+
                 if (number != options.size()){
                     cout << "\nPresione Enter para continuar...";
-                    cin.ignore();
                     cin.get();
                 }
             } while(number != options.size());
             return 0;
-}
+        }
         void showMenu(){
             system("clear");
             

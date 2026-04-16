@@ -15,33 +15,34 @@
 string leerLinea(const string& prompt) {
     string input;
     cout << prompt;
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
     getline(cin, input);
     return input;
 }
 
-// Leer int con validacion
 int leerInt(const string& prompt) {
-    int val;
-    cout << prompt;
-    while (!(cin >> val)) {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "Entrada invalida. " << prompt;
+    while (true) {
+        cout << prompt;
+        string s;
+        getline(cin, s);
+        try { 
+            return stoi(s); 
+        } catch (...) { 
+            cout << "  Entrada invalida.\n"; 
+        }
     }
-    return val;
 }
 
-// Leer double con validacion
 double leerDouble(const string& prompt) {
-    double val;
-    cout << prompt;
-    while (!(cin >> val)) {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "Entrada invalida. " << prompt;
+    while (true) {
+        cout << prompt;
+        string s;
+        getline(cin, s);
+        try { 
+            return stod(s); 
+        } catch (...) { 
+            cout << "  Entrada invalida.\n"; 
+        }
     }
-    return val;
 }
 
 // =============================================
@@ -55,8 +56,10 @@ int main(){
     // Factories disponibles
     vector<shared_ptr<DeviceFactory>> fabricas;
     fabricas.push_back(make_shared<LampFactory>());
-    fabricas.push_back(make_shared<ThermoFactory>());
+    fabricas.push_back(make_shared<ThermoFactory>()); 
     fabricas.push_back(make_shared<AlarmFactory>());
+    fabricas.push_back(make_shared<TVFactory>());
+    fabricas.push_back(make_shared<ParlanteFactory>());
 
     // Registro de dominios (para poder listarlos y buscarlos)
     vector<shared_ptr<Dominio>> dominios;
@@ -187,8 +190,11 @@ int main(){
         cout << "\n  === CATALOGO DE DISPOSITIVOS ===" << endl;
         cout << "    1.0 - Lampara Regular" << endl;
         cout << "    1.1 - Lampara Multicolor" << endl;
+        cout << "    1.2 - Lampara de 4 colores" << endl;
         cout << "    2.0 - Termostato" << endl;
         cout << "    3.0 - Alarma" << endl;
+        cout << "    4.0 - Television" << endl;
+        cout << "    5.0 - Parlante" << endl;
         
         double tipo = leerDouble("\n  Seleccione tipo (ej: 1.1): ");
 
@@ -274,6 +280,7 @@ int main(){
             return;
         }
 
+        //! ACA HABRIA QUE ESPECIFICAR A QUE DOMINIO PERTENECEN PARA QUE SEA MAS CLARO (2 CON NOMBRE IGUAL)
         cout << "\n  Dispositivos existentes:" << endl;
         for (size_t i = 0; i < dispositivos.size(); i++) {
             State s = dispositivos[i]->getState();
@@ -301,6 +308,7 @@ int main(){
 
         int nuevoValor = leerInt("  Nuevo valor [" + to_string(actual.value) + "]: ");
 
+        //! ACA HAY QUE VERIFICAR QUE NO HAYA UN DEVICE CON ESE NOMBRE
         device->setName(nuevoNombre);
         device->setBrand(nuevaMarca);
         device->setValue(nuevoValor);
@@ -444,9 +452,7 @@ int main(){
         }
         string nombre = escenas[idx - 1]->getName();
         hub->ejecutar_escena(nombre);
-        
-        // Remover de nuestro registro local tambien (porque ejecutar_escena la borra del hub)
-        escenas.erase(escenas.begin() + (idx - 1));
+            
     };
 
     // =============================================
