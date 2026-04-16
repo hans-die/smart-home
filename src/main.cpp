@@ -492,17 +492,7 @@ int main(){
     menuPrincipal.addOption("Gestionar Dominios", [&](){ menuDominios.userInteraction(); });
     menuPrincipal.addOption("Gestionar Dispositivos", [&](){ menuDisp.userInteraction(); });
     menuPrincipal.addOption("Gestionar Escenas", [&](){ menuEscenas.userInteraction(); });
-    menuPrincipal.addOption("Salir", [](){
-    system("clear");
-    cout << "\033[31m";
-    cout << "+==============================+" << endl;
-    cout << "|                              |" << endl;
-    cout << "|        Hasta luego!          |" << endl;
-    cout << "|    Smart Home System Off     |" << endl;
-    cout << "|                              |" << endl;
-    cout << "+==============================+" << endl;
-    cout << "\033[0m";
-});
+    menuPrincipal.addOption("Salir", [](){});
 
     // --- Arrancar ---
     menuPrincipal.userInteraction();
