@@ -6,7 +6,7 @@ void Dispositivo::activate() {
                 return;
             }
             active = true;
-            cout << "Dispositivo " << name << "activado" << endl;
+            cout << "Dispositivo " << name << " activado" << endl;
         }
 
 void Dispositivo::deactivate() {
@@ -16,7 +16,7 @@ void Dispositivo::deactivate() {
                 return;
             }
             active = false;
-            cout << "Dispositivo " << name << "desactivado" << endl; 
+            cout << "Dispositivo " << name << " desactivado" << endl; 
 }
 
 string Dispositivo::getName() {
@@ -56,19 +56,27 @@ void Alarma::activate() {
     cout << "La alarma (" << name << ") se activará en 5, 4, 3, 2, 1, Alarma activada!" << endl;
 }
 
+void Alarma::setValue(int valueu) {
+    if (valueu == 0) return;   // reseteo silencioso
+    cout << "El valor de la Alarma (" << name 
+         << ") representa el tiempo desde su activacion en segundos "
+         << "y no puede modificarse manualmente." << endl;
+    cout << "Use activate() para reiniciar el contador a 0." << endl;
+}
+
 void Termostato::activate() {
     if (active) {
         cout << "El Termostato (" << name <<") esta activo." << endl;
-        cout << "A una temperatura de " << value << "grados Celsius" << endl;
+        cout << "A una temperatura de " << value << " grados Celsius" << endl;
         return;
     }
     active = true;
     cout << "El Termostato (" << name << ") fue activado." << endl;
-    cout << "A una temperatura de " << value << "grados Celsius" << endl;
+    cout << "A una temperatura de " << value << " grados Celsius" << endl;
 }
 
 void Termostato::setValue(int valueu) {
-    if (valueu < 0 || value > 100) { // params arbitratios para temperatura
+    if (valueu < 0 || valueu > 100) { // params arbitratios para temperatura
         cout << "Temperatura invalida, valida (0 - 100)" << endl;
     } else {
         value = valueu;
@@ -77,12 +85,12 @@ void Termostato::setValue(int valueu) {
 
 void TV::activate() {
     if (active) {
-        cout << "La TV " << name << "ya esta encendida" << endl;
+        cout << "La TV " << name << " ya esta encendida" << endl;
         cout << "Canal: " << value << endl;
         return;
     }
     active = true;
-    cout << "La TV" << name << "fue encendida" << endl;
+    cout << "La TV " << name << " fue encendida" << endl;
     cout << "Canal: " << value << endl;
 }
 
@@ -96,12 +104,12 @@ void TV::setValue(int valueu) {
 
 void Parlante::activate() {
     if (active) {
-        cout << "Parlante " << name << "ya encendido" << endl;
+        cout << "Parlante " << name << " ya encendido" << endl;
         cout << "A volumen de " << value << endl;
         return;
     } 
     active = true;
-    cout << "Parlante " << name << "encendido" << endl;
+    cout << "Parlante " << name << " encendido" << endl;
     cout << "A volumen de " << value << endl;    
 }
 

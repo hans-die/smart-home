@@ -1,52 +1,54 @@
 #pragma once
 #include "devices.h"
+#include <memory>
+
+enum class DeviceType {
+    Lampara,
+    MultiColorLamp,
+    QuadColorLamp,
+    Termostato,
+    Alarma,
+    TV,
+    Parlante
+};
 
 struct DeviceData {
-    double type;
+    DeviceType type;
     string name;
     string brand;
     int value;
 };
 
-
 class DeviceFactory {
-    protected:
-        int type = 0;
     public:
-        DeviceFactory(int typef) : type(typef) {};
-        virtual Dispositivo* createDevice(const DeviceData& info) = 0;
         virtual ~DeviceFactory() {}
-        virtual int getType() {
-            return type;
-        };
+        virtual shared_ptr<Dispositivo> createDevice(const DeviceData& info) = 0;
+        // Instancia universal para crear, la funcion DeviceFactory::create(...) éste despacha internamente.
+        // a las factories que correspondan
+        static shared_ptr<Dispositivo> create(const DeviceData& info);
 };
 
 class LampFactory : public DeviceFactory {
     public:
-        LampFactory() : DeviceFactory(1) {};
-        Dispositivo* createDevice(const DeviceData& info) override;
+        shared_ptr<Dispositivo> createDevice(const DeviceData& info) override;
 };
 
 class ThermoFactory : public DeviceFactory {
     public:
-        ThermoFactory() : DeviceFactory(2) {};
-        Dispositivo* createDevice(const DeviceData& info) override;
+        shared_ptr<Dispositivo> createDevice(const DeviceData& info) override;
 };
 
 class AlarmFactory : public DeviceFactory {
     public:
-        AlarmFactory() : DeviceFactory(3) {};
-        Dispositivo* createDevice(const DeviceData& info) override;
+        shared_ptr<Dispositivo> createDevice(const DeviceData& info) override;
 };
 
 class TVFactory : public DeviceFactory {
-    public: 
-        TVFactory() : DeviceFactory(4) {};
-        Dispositivo* createDevice(const DeviceData& info) override;
+    public:
+        shared_ptr<Dispositivo> createDevice(const DeviceData& info) override;
 };
 
 class ParlanteFactory : public DeviceFactory {
     public:
-        ParlanteFactory() : DeviceFactory(5) {};
-        Dispositivo* createDevice(const DeviceData& info) override;
+        shared_ptr<Dispositivo> createDevice(const DeviceData& info) override;
 };

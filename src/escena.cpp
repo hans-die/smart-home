@@ -15,11 +15,12 @@ void Escena::agregar_Instruccion(const string& domain, State device) {
                 scene[domain].push_back(device); // Si no estaba, pero ya habia elems, se agrega al final
                 return;
             }
-            scene[domain] = {device}; // Si es nuevo dominio, se ejecuta de cero
+            scene[domain] = {device}; // Si es nuevo dominio, se inicializa el vector con este único elemento
         };
 
 void Escena::ejecutar(shared_ptr<IComponent> componente) { // En la 1era iteracion se pasa la casa
-            // 1. Intentamos ver si el componente actual es un Dominio
+            // 1. Intentamos ver si el componente actual es un Dominio 
+            // Puede ser dispositivo por la recursion, si lo es se ignora
             auto dom = dynamic_cast<Dominio*>(componente.get());
             
             if (dom) {
@@ -29,9 +30,8 @@ void Escena::ejecutar(shared_ptr<IComponent> componente) { // En la 1era iteraci
                 if (scene.count(nombreActual)) {
                     // Recorremos las instrucciones (States) guardadas para este dominio
                     for (const auto& instruccion : scene[nombreActual]) {
-                        // Usamos el editState recursivo que ya tenés en Dominio
-                        // para que busque al dispositivo por nombre y lo actualice
-                        dom->editState(
+                        // Usamos editState de Dominio para que busque al dispositivo por nombre y lo actualice
+                        dom->editState( 
                             instruccion.name, instruccion.value, 
                             instruccion.brand, instruccion.name, // No permite cambiar el nombre via Escena
                             instruccion.active
@@ -39,7 +39,7 @@ void Escena::ejecutar(shared_ptr<IComponent> componente) { // En la 1era iteraci
                     }
                 }
                 // 3. RECURSIÓN: Aplicar a todos los hijos del dominio
-                // Por si hay sub-dominios que también tienen instrucciones en el map
+                // Puede haber sub-dominios que también tienen instrucciones en el map
                 for (auto& hijo : dom->getBranch()) {
                     ejecutar(hijo); 
                         }

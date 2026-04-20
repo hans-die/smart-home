@@ -44,30 +44,27 @@ void Dominio::remove(shared_ptr<IComponent> comp) {
     }
 }
 
-void Dominio::editState(const string& deviceName, int newValue, const string& newBrand, const string& newName, bool active) {
-    for (auto& component : children) { 
-        // 1. Intentamos ver si es un Dispositivo
-        auto device = dynamic_cast<Dispositivo*>(component.get());
-        if (device) {
-            if (device->getName() == deviceName) {
-                device->setBrand(newBrand);
-                device->setValue(newValue);
-                device->setName(newName);
-                if (active) device->activate(); 
-                else device->deactivate();
-                return;
-            }
-        } 
+void Dominio::editState(const string& deviceName, int newValue, 
+                        const string& newBrand, const string& newName, 
+                        bool active) {
+    // Busqueda entre hijos del dominio
+    for (auto& component : children) {
+        auto device = dynamic_pointer_cast<Dispositivo>(component);
+        if (!device) continue;                  // si es subdominio se ingora
+        if (device->getName() != deviceName) continue; // si no es el que buscamos se ignora
 
-        // 2. Intentamos ver si es otro Dominio (Recursión)
-        else {
-            auto subDomain = dynamic_cast<Dominio*>(component.get());
-            if (subDomain) {
-                // El sub-dominio busca en sus propios hijos
-                subDomain->editState(deviceName, newValue, newBrand, newName, active);
-            }
-        }
-    }    
+        // Encontrado: aplicamos cambios
+        device->setBrand(newBrand);
+        device->setValue(newValue);
+        device->setName(newName);
+        if (active) device->activate();
+        else        device->deactivate();
+        return;
+    }
+
+    // No se encontró el dispositivo en este dominio
+    cout << "Error: no existe un dispositivo con el nombre '" 
+         << deviceName << "' en el dominio '" << name << "'." << endl;
 }
 
 const vector<shared_ptr<IComponent>>& Dominio::getBranch() const {
