@@ -17,7 +17,6 @@ class Dominio : public IComponent{
         void deactivate() override;
         string getName() override;
         void show(int indent) override;
-
         void add(shared_ptr<IComponent> comp);
         void remove(shared_ptr<IComponent> comp);
         void editState(const string& deviceName, int newValue, const string& newBrand, const string& newName, bool active);

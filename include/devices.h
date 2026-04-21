@@ -33,7 +33,6 @@ class Dispositivo : public IComponent {
         int value;
     public: 
         Dispositivo(const string& nameu, const string& brandu, int valueu) : name(nameu), brand(brandu), active(false), value(valueu) {};
-        virtual void activate() override;
         virtual void deactivate() override;
         virtual State getState(); 
         string getName() override;
@@ -48,9 +47,9 @@ class Dispositivo : public IComponent {
 class Alarma : public Dispositivo {
     public:
         // El value no es puesto por el usuario para alarma
-        Alarma(const string& nameu, const string& brandu, int valueu=0) : Dispositivo(nameu, brandu, 0) {
-            (void)valueu;   // suprimir warning: parámetro intencionalmente no usado
-        };
+            // Nosotros incializamos en factory con 0, si en una futura implementacion este valor toma un sentido
+            // para el usuario basta con cambiarlo en ese archivo (asi se separa al objeto de su creacion)
+        Alarma(const string& nameu, const string& brandu, int valueu=0) : Dispositivo(nameu, brandu, valueu) {};
         void activate() override;
         void setValue(int valueu) override;
 };

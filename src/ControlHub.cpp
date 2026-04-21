@@ -2,11 +2,11 @@
 #include <algorithm> 
 using namespace std;
 
-void CentralHub::setRoot(shared_ptr<Dominio> Rootu) {
+void ControlHub::setRoot(shared_ptr<Dominio> Rootu) {
     Root = Rootu;
 }
 
-void CentralHub::registrar(shared_ptr<IComponent> object, const string& domainName) {
+void ControlHub::registrar(shared_ptr<IComponent> object, const string& domainName) {
     if (!object) {
         cout << "Error: objeto nulo, no se puede registrar." << endl;
         return;
@@ -69,7 +69,7 @@ void CentralHub::registrar(shared_ptr<IComponent> object, const string& domainNa
     cout << "Error: tipo de componente desconocido." << endl;
 };
 
-void CentralHub::agregar_escena(shared_ptr<Escena> scene) {
+void ControlHub::agregar_escena(shared_ptr<Escena> scene) {
     if (!scene) {
         cout << "Error: escena nula." << endl;
         return;
@@ -84,12 +84,11 @@ void CentralHub::agregar_escena(shared_ptr<Escena> scene) {
     scenes.push_back(scene);
 }
 
-void CentralHub::ejecutar_escena(const string& name) {
+void ControlHub::ejecutar_escena(const string& name) {
     if (!Root) {
         cout << "Error: no se puede ejecutar escenas sin un Root definido." << endl;
         return;
     }
-    // Usamos un iterador para poder borrar el elemento mientras recorremos
     for (auto it = scenes.begin(); it != scenes.end(); ++it) {
         // Asumiendo que Escena tiene un método getName()
         if ((*it)->getName() == name) {
@@ -102,7 +101,7 @@ void CentralHub::ejecutar_escena(const string& name) {
     cout << "Error: Escena '" << name << "' no encontrada." << endl;
 }
 
-void CentralHub::printState() {
+void ControlHub::printState() {
     if (Root) {
         Root->show(0); // Asumiendo que Dominio tiene un método show
     } else {

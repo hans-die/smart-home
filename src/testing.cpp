@@ -120,9 +120,9 @@ int main() {
     casa->add(exterior);
 
     // 4. CENTRAL HUB — setRoot + registro de componentes
-    cout << "\n>>> [4] Creando CentralHub y registrando la casa" << endl;
+    cout << "\n>>> [4] Creando ControlHub y registrando la casa" << endl;
 
-    auto hub = make_shared<CentralHub>();
+    auto hub = make_shared<ControlHub>();
     hub->setRoot(casa);
 
     // Registrar dominios

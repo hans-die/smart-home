@@ -1,13 +1,4 @@
 #include "../include/devices.h"
-void Dispositivo::activate() {
-            if (active) {
-                cout << "El dispositivo " << name << " ya esta activo." << endl;
-                cout << "Si desea desactivarlo utilice deactivate()" << endl;
-                return;
-            }
-            active = true;
-            cout << "Dispositivo " << name << " activado" << endl;
-        }
 
 void Dispositivo::deactivate() {
         if (!active) {
@@ -52,7 +43,7 @@ void Alarma::activate() {
         return;
         }
     active = true;
-    value = 0;
+    value = 0; // Se enciende con valor 0
     cout << "La alarma (" << name << ") se activará en 5, 4, 3, 2, 1, Alarma activada!" << endl;
 }
 

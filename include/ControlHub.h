@@ -9,7 +9,7 @@
 using namespace std;
 
 
-class CentralHub {
+class ControlHub {
     private:
         vector<shared_ptr<Escena>> scenes;
         vector<shared_ptr<Dominio>> domains;   

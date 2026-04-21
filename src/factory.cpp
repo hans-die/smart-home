@@ -43,7 +43,7 @@ shared_ptr<Dispositivo> ThermoFactory::createDevice(const DeviceData& info) {
 }
 
 shared_ptr<Dispositivo> AlarmFactory::createDevice(const DeviceData& info) {
-    return make_shared<Alarma>(info.name, info.brand, info.value);
+    return make_shared<Alarma>(info.name, info.brand, 0); // El valor de alarma es propio del programa
 }
 
 shared_ptr<Dispositivo> TVFactory::createDevice(const DeviceData& info) {
