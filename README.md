@@ -100,4 +100,8 @@ Compila sin warnings con `-Wall -Wextra -Wpedantic` en `-std=c++17`. Destructore
 
 **Santos Bunge** · **Hans Dietrich**
 
+---
+
+📝 Nota: Este proyecto fue realizado para la materia [Paradigmas de la programacion] en la [Universidad de San Andres]. El enunciado y la estructura base fueron provistos por la cátedra, y la resolución de la lógica en C++ es de mi autoría.
+
 *Fecha de entrega: 21 de abril de 2026*
